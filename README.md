@@ -6,7 +6,7 @@ Una casa virtuale 3D, privata, dove io e i miei amici (max 5) vediamo in tempo r
 
 Non serve fare niente sul computer: il codice lo scrive Claude, fase per fase.
 
-- **Ogni fase** è salvata su GitHub con un'etichetta (`fase-0`, `fase-1`, …).
+- **Ogni fase** è salvata su GitHub come punto di ripristino (`fase-0`, `fase-1`, …), visibile nell'elenco dei *branch* del repository.
 - **Se qualcosa si rompe**, basta chiedere a Claude di "tornare alla fase X".
 - **Ogni salvataggio viene controllato** in automatico da GitHub: nella scheda *Actions* del repository un segno verde ✓ vuol dire che tutto funziona, una ✗ rossa che c'è un problema da sistemare.
 - Lo stato del lavoro è sempre scritto in [`PROGRESS.md`](PROGRESS.md).

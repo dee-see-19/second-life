@@ -16,7 +16,7 @@
 - **Musica**: jam virtuale con Spotify Web Playback SDK (il browser diventa un dispositivo Spotify). Richiede Premium completo per ogni partecipante; app in Development Mode = max 5 utenti autorizzati. Ripiego: Ghost Sync via Web API. Da verificare con un test rapido prima della fase 4 (segnalazioni di problemi dell'SDK in Development Mode dal 2026).
 - **BPM**: l'endpoint audio-features di Spotify non è disponibile per le app nuove → servizio BPM esterno + cache + fallback 115.
 - **Hosting**: VPS economico in affitto (preferenza Contabo; Hetzner CX23 se torna ordinabile).
-- **Versioning**: GitHub `dee-see-19/second-life`, un tag per fase; CI su GitHub Actions perché la sessione di sviluppo non può scaricare pacchetti npm.
+- **Versioning**: GitHub `dee-see-19/second-life`, un branch di ripristino `fase-N` per fase; CI su GitHub Actions perché la sessione di sviluppo non può scaricare pacchetti npm.
 
 ## TODO aperti
 

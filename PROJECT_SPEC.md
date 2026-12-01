@@ -4,7 +4,7 @@
 
 ## 1. Protocollo di lavoro
 
-1. **Una fase alla volta.** Alla fine di ogni fase: elenco dei file toccati, istruzioni per provarla dal telefono, aggiornamento di `PROGRESS.md`, commit + tag `fase-N` su GitHub, poi attesa dell'ok del proprietario.
+1. **Una fase alla volta.** Alla fine di ogni fase: elenco dei file toccati, istruzioni per provarla dal telefono, aggiornamento di `PROGRESS.md`, commit su `main` + branch di ripristino `fase-N` su GitHub, poi attesa dell'ok del proprietario.
 2. **TypeScript strict**, niente `any`. Ogni payload tra server, webhook e web deriva da `packages/shared` (Zod).
 3. **Niente scorciatoie**: gestione errori, `dispose` delle risorse WebGL, vincoli di memoria mobile.
 4. **Prima i simulatori**: pannello debug per simulare qualsiasi stato prima di collegare sensori e servizi reali.
