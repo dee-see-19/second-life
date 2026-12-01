@@ -1,0 +1,116 @@
+== install
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +555
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 555, reused 0, downloaded 234, added 233
+Progress: resolved 555, reused 0, downloaded 555, added 555, done
+
+devDependencies:
++ @eslint/js 9.39.5
++ eslint 9.39.5
++ eslint-plugin-react-hooks 5.2.0
++ globals 16.5.0
++ typescript 5.9.3
++ typescript-eslint 8.74.0
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild@0.28.2.                                     │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 2.6s using pnpm v10.28.0
+== lint
+
+> second-life@0.0.0 lint /home/runner/work/second-life/second-life
+> eslint .
+
+== typecheck
+
+> second-life@0.0.0 typecheck /home/runner/work/second-life/second-life
+> pnpm -r typecheck
+
+Scope: 3 of 4 workspace projects
+packages/shared typecheck$ tsc -p tsconfig.json
+packages/shared typecheck: Done
+apps/server typecheck$ tsc -p tsconfig.json
+apps/web typecheck$ tsc -p tsconfig.json
+apps/web typecheck: Done
+apps/server typecheck: Done
+== test
+
+> second-life@0.0.0 test /home/runner/work/second-life/second-life
+> pnpm -r test
+
+Scope: 3 of 4 workspace projects
+packages/shared test$ vitest run
+packages/shared test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m/home/runner/work/second-life/second-life/packages/shared[39m
+packages/shared test:  [32m✓[39m src/shared.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+packages/shared test: [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+packages/shared test: [2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+packages/shared test: [2m   Start at [22m 22:05:01
+packages/shared test: [2m   Duration [22m 369ms[2m (transform 88ms, setup 0ms, collect 117ms, tests 6ms, environment 0ms, prepare 68ms)[22m
+packages/shared test: Done
+apps/server test$ vitest run
+apps/web test$ vitest run --passWithNoTests
+apps/server test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m/home/runner/work/second-life/second-life/apps/server[39m
+apps/web test: [1m[46m RUN [49m[22m [36mv3.2.7 [39m[90m/home/runner/work/second-life/second-life/apps/web[39m
+apps/web test: No test files found, exiting with code 0
+apps/web test: [2minclude: [22m[33m**/*.{test,spec}.?(c|m)[jt]s?(x)[39m
+apps/web test: [2mexclude:  [22m[33m**/node_modules/**[2m, [22m**/dist/**[2m, [22m**/cypress/**[2m, [22m**/.{idea,git,cache,output,temp}/**[2m, [22m**/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*[39m
+apps/web test: Done
+apps/server test: (node:2706) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/server test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/server test:  [32m✓[39m src/house-store.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+apps/server test: (node:2705) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/server test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/server test: (node:2704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+apps/server test: (Use `node --trace-warnings ...` to show where the warning was created)
+apps/server test:  [32m✓[39m src/app.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 140[2mms[22m[39m
+apps/server test:  [32m✓[39m src/realtime.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 235[2mms[22m[39m
+apps/server test:  [32m✓[39m src/house-rules.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+apps/server test: [2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+apps/server test: [2m      Tests [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+apps/server test: [2m   Start at [22m 22:05:02
+apps/server test: [2m   Duration [22m 1.06s[2m (transform 306ms, setup 0ms, collect 1.24s, tests 406ms, environment 1ms, prepare 403ms)[22m
+apps/server test: Done
+== build
+
+> second-life@0.0.0 build /home/runner/work/second-life/second-life
+> pnpm -r build
+
+Scope: 3 of 4 workspace projects
+packages/shared build$ tsc -p tsconfig.json
+packages/shared build: Done
+apps/server build$ tsc -p tsconfig.json
+apps/web build$ tsc -p tsconfig.json && vite build
+apps/web build: [36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+apps/web build: transforming...
+apps/server build: Done
+apps/web build: [33m../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js (74:0): A comment
+apps/web build: "/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+apps/web build:  * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+apps/web build:  * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+apps/web build: in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+apps/web build: [33m../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js (400:0): A comment
+apps/web build: "// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+apps/web build: in "../../node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.[39m
+apps/web build: [32m✓[39m 129 modules transformed.
+apps/web build: rendering chunks...
+apps/web build: computing gzip size...
+apps/web build: [2mdist/[22m[32mregisterSW.js              [39m[1m[2m  0.13 kB[22m[1m[22m
+apps/web build: [2mdist/[22m[32mmanifest.webmanifest       [39m[1m[2m  0.39 kB[22m[1m[22m
+apps/web build: [2mdist/[22m[32mindex.html                 [39m[1m[2m  0.70 kB[22m[1m[22m[2m │ gzip:  0.38 kB[22m
+apps/web build: [2mdist/[22m[2massets/[22m[35mindex-DaYoG-o-.css  [39m[1m[2m  6.62 kB[22m[1m[22m[2m │ gzip:  2.21 kB[22m
+apps/web build: [2mdist/[22m[2massets/[22m[36mindex-xXrSo2yZ.js   [39m[1m[2m317.65 kB[22m[1m[22m[2m │ gzip: 96.93 kB[22m
+apps/web build: [32m✓ built in 1.35s[39m
+apps/web build: [36mPWA v1.3.0[39m
+apps/web build: mode      [35mgenerateSW[39m
+apps/web build: precache  [32m6 entries[39m [2m(317.48 KiB)[22m
+apps/web build: files generated
+apps/web build:   [2mdist/sw.js[22m
+apps/web build:   [2mdist/workbox-9c191d2f.js[22m
+apps/web build: Done
