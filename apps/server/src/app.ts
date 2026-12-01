@@ -35,9 +35,12 @@ export function createServer(config: ServerConfig, options: { logger?: boolean }
   store.load(users.list());
   sessions.purgeExpired();
 
-  /** Garantisce che un utente aggiunto da riga di comando compaia nella casa. */
+  /** Garantisce che gli utenti aggiunti da riga di comando a server acceso compaiano nella casa. */
+  const syncHouse = (): void => {
+    for (const user of users.list()) store.addUser(user);
+  };
   const ensureInHouse = (user: AuthenticatedUser): AuthenticatedUser => {
-    store.addUser(user);
+    syncHouse();
     return user;
   };
   const sessionUser = (cookieHeader: string | undefined): AuthenticatedUser | null => {
@@ -100,7 +103,7 @@ export function createServer(config: ServerConfig, options: { logger?: boolean }
     return reply.code(result.status === 'deferred' ? 202 : 200).send(result);
   });
 
-  const io = attachRealtime(app.server, { store, sessions, onConnect: ensureInHouse });
+  const io = attachRealtime(app.server, { store, sessions, onConnect: syncHouse });
 
   const purgeTimer = setInterval(() => sessions.purgeExpired(), 24 * HOUR_MS);
   purgeTimer.unref();
