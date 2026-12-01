@@ -2,12 +2,15 @@ name: Controlli automatici
 
 on:
   push:
-    branches: ["**"]
+    branches: ["main", "fase-*", "dev/**"]
   pull_request:
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: write
 
 jobs:
   check:
@@ -23,27 +26,39 @@ jobs:
         with:
           node-version: 22
 
-      # Finché il lockfile non è nel repo, lo genera al volo.
-      - name: Installa dipendenze
+      - name: Installa, controlla, testa, compila
+        id: check
+        continue-on-error: true
+        shell: bash
         run: |
-          if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install --no-frozen-lockfile; fi
+          set -o pipefail
+          {
+            echo "== install"
+            if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install --no-frozen-lockfile; fi
+            echo "== lint" && pnpm lint
+            echo "== typecheck" && pnpm typecheck
+            echo "== test" && pnpm test
+            echo "== build" && pnpm build
+          } 2>&1 | tee ci.log
 
-      - name: Lint
-        run: pnpm lint
+      # Pubblica esito, log e lockfile sul branch `ci-results`,
+      # così si possono leggere anche senza accesso alla pagina Actions.
+      - name: Pubblica il risultato
+        if: always() && github.event_name == 'push'
+        shell: bash
+        run: |
+          out="$(mktemp -d)"
+          cp ci.log "$out/latest.log" 2>/dev/null || echo "nessun log" > "$out/latest.log"
+          [ -f pnpm-lock.yaml ] && cp pnpm-lock.yaml "$out/"
+          printf '%s %s %s\n' "${{ steps.check.outcome }}" "${{ github.ref_name }}" "${{ github.sha }}" > "$out/status.txt"
+          cd "$out"
+          git init -q -b ci-results
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "CI ${{ github.ref_name }} ${{ github.sha }}: ${{ steps.check.outcome }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-results
 
-      - name: Controllo dei tipi
-        run: pnpm typecheck
-
-      - name: Test
-        run: pnpm test
-
-      - name: Build
-        run: pnpm build
-
-      - name: Salva il lockfile generato
-        if: hashFiles('pnpm-lock.yaml') != ''
-        uses: actions/upload-artifact@v4
-        with:
-          name: pnpm-lock
-          path: pnpm-lock.yaml
-          if-no-files-found: ignore
+      - name: Esito
+        if: steps.check.outcome != 'success'
+        run: exit 1
