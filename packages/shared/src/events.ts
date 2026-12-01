@@ -15,6 +15,11 @@ export interface ClientToServerEvents {
   'jam:leave': () => void;
 }
 
+/** Dati associati a ogni connessione realtime autenticata. */
+export interface SocketData {
+  user: AuthenticatedUser;
+}
+
 export interface HealthResponse {
   status: 'ok';
   service: 'second-life-server';

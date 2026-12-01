@@ -1,8 +1,14 @@
-import { buildApp } from './app.js';
+import { createServer } from './app.js';
 import { loadConfig } from './config.js';
+import { loadDotEnv } from './env.js';
 
+loadDotEnv();
 const config = loadConfig();
-const app = buildApp({ logger: true });
+const { app, users } = createServer(config, { logger: true });
+
+if (users.list().length === 0) {
+  app.log.warn('Nessun utente registrato. Aggiungine uno con: pnpm --filter @app/server user add <id> "<Nome>"');
+}
 
 async function shutdown(signal: string): Promise<void> {
   app.log.info(`Ricevuto ${signal}, chiusura in corso…`);

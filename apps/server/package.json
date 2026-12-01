@@ -6,17 +6,20 @@
   "scripts": {
     "dev": "tsx watch --clear-screen=false src/index.ts",
     "start": "tsx src/index.ts",
+    "user": "tsx src/cli/users.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
     "@app/shared": "workspace:*",
-    "fastify": "^5.4.0"
+    "fastify": "^5.4.0",
+    "socket.io": "^4.8.0",
+    "tsx": "^4.20.0"
   },
   "devDependencies": {
-    "@types/node": "^22.15.0",
-    "tsx": "^4.20.0",
+    "@types/node": "^22.18.0",
+    "socket.io-client": "^4.8.0",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
   }
